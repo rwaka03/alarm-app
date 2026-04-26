@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.container {
+  width: 420px;
+  padding: 32px 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+/* 現在時刻 */
+.clock {
+  text-align: center;
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #e0f0ff;
+  text-shadow: 0 0 20px rgba(100, 180, 255, 0.5);
+  margin-bottom: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* アラーム設定 */
+.alarm-set h2 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input[type="time"],
+.input-row input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.input-row input[type="time"] {
+  flex: 0 0 auto;
+  width: 120px;
+  color-scheme: dark;
+}
+
+.input-row input:focus {
+  border-color: rgba(100, 180, 255, 0.6);
+}
+
+.input-row button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #4a9eff;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.input-row button:hover { background: #3a8eef; }
+.input-row button:active { transform: scale(0.97); }
+
+/* アラームリスト */
+.alarm-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.empty-msg {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+
+.alarm-item.off {
+  opacity: 0.45;
+}
+
+.alarm-time {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.alarm-label {
+  flex: 1;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.toggle-btn:hover { transform: scale(1.15); }
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: rgba(255, 100, 100, 0.7);
+  transition: color 0.2s;
+}
+.delete-btn:hover { color: #ff5555; }
+
+/* オーバーレイ */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.alert-box {
+  background: #1a1a2e;
+  border-radius: 20px;
+  padding: 40px 48px;
+  text-align: center;
+  border: 2px solid #4a9eff;
+  box-shadow: 0 0 40px rgba(74, 158, 255, 0.4);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 20px rgba(74, 158, 255, 0.3); }
+  to   { box-shadow: 0 0 50px rgba(74, 158, 255, 0.7); }
+}
+
+.bell {
+  font-size: 4rem;
+  animation: ring 0.5s infinite alternate;
+  display: inline-block;
+}
+
+@keyframes ring {
+  from { transform: rotate(-15deg); }
+  to   { transform: rotate(15deg); }
+}
+
+.alert-box p {
+  font-size: 1.3rem;
+  margin: 16px 0 24px;
+  font-weight: 600;
+}
+
+#stopBtn {
+  padding: 12px 32px;
+  border-radius: 30px;
+  border: none;
+  background: #4a9eff;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#stopBtn:hover { background: #3a8eef; }
