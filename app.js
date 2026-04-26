@@ -5,12 +5,22 @@ let audioCtx = null;
 let gainNode = null;
 
 // ---- 現在時刻の更新 ----
+const DAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
 function updateClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const ss = String(now.getSeconds()).padStart(2, '0');
   document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+
+  // 日付ラベル
+  const y = now.getFullYear();
+  const mo = now.getMonth() + 1;
+  const d = now.getDate();
+  const dow = DAYS[now.getDay()];
+  document.getElementById('dateLabel').textContent = `${y}年${mo}月${d}日（${dow}）`;
+
   checkAlarms(hh, mm, ss);
 }
 
@@ -32,8 +42,8 @@ function checkAlarms(hh, mm, ss) {
 function triggerAlarm(alarm) {
   ringingId = alarm.id;
   const overlay = document.getElementById('overlay');
-  document.getElementById('alertLabel').textContent =
-    alarm.label ? `⏰ ${alarm.label}` : `⏰ アラーム（${alarm.time}）`;
+  document.getElementById('alertTime').textContent = alarm.time;
+  document.getElementById('alertLabel').textContent = alarm.label || 'アラーム';
   overlay.classList.add('active');
   startBeep();
 }
