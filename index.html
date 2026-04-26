@@ -4,21 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>アラームアプリ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 背景パーティクル -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
   <div class="container">
-    <h1>⏰ アラームアプリ</h1>
+    <!-- ヘッダー -->
+    <div class="header">
+      <span class="header-icon">◎</span>
+      <span class="header-title">ALARM</span>
+    </div>
 
     <!-- 現在時刻 -->
-    <div class="clock" id="clock">00:00:00</div>
+    <div class="clock-wrap">
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="date-label" id="dateLabel"></div>
+    </div>
+
+    <!-- 区切り -->
+    <div class="divider"></div>
 
     <!-- アラーム設定 -->
     <div class="alarm-set">
-      <h2>アラームを設定</h2>
+      <p class="section-label">+ 新しいアラーム</p>
       <div class="input-row">
         <input type="time" id="alarmTime" />
-        <input type="text" id="alarmLabel" placeholder="ラベル（任意）" />
+        <input type="text" id="alarmLabel" placeholder="メモ（任意）" />
         <button id="addBtn">追加</button>
       </div>
     </div>
@@ -27,14 +45,17 @@
     <div class="alarm-list" id="alarmList">
       <p class="empty-msg" id="emptyMsg">アラームがありません</p>
     </div>
+  </div>
 
-    <!-- 通知オーバーレイ -->
-    <div class="overlay" id="overlay">
-      <div class="alert-box">
+  <!-- 通知オーバーレイ -->
+  <div class="overlay" id="overlay">
+    <div class="alert-box">
+      <div class="alert-ring">
         <div class="bell">🔔</div>
-        <p id="alertLabel">アラーム！</p>
-        <button id="stopBtn">止める</button>
       </div>
+      <p class="alert-time" id="alertTime"></p>
+      <p class="alert-label" id="alertLabel">アラーム</p>
+      <button id="stopBtn">止める</button>
     </div>
   </div>
 
